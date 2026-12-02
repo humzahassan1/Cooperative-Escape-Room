@@ -79,10 +79,10 @@
     }
   },
   "stats": {
-    "validation_messages": 31720,
-    "heldout_messages": 125732,
+    "validation_messages": 9098,
+    "heldout_messages": 27408,
     "heldout_labeled": 34,
-    "position_job_accuracy": 0.6470588235294118,
+    "position_job_accuracy": 0.5882352941176471,
     "symbol_job_accuracy": null,
     "clue_accuracy": null,
     "clue_predictions": 0,
@@ -102,6 +102,5 @@
     "changes_partner": false,
     "complement_rate": null,
     "text": "This team was trained with silence delivered to both agents. A one-step symbol injection is outside the training distribution and is not evidence of a learned message convention."
-  },
-  "counts_status": "computed before the first-contact fix; corrected counts pending."
+  }
 }

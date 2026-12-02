@@ -15,21 +15,21 @@
       "0": {
         "0": {
           "job": null,
-          "n": 0,
+          "n": 1,
           "plate": 0,
-          "switch": 0
+          "switch": 1
         },
         "1": {
           "job": null,
           "n": 2,
-          "plate": 1,
-          "switch": 1
+          "plate": 2,
+          "switch": 0
         },
         "2": {
           "job": null,
-          "n": 0,
+          "n": 1,
           "plate": 0,
-          "switch": 0
+          "switch": 1
         },
         "3": {
           "job": null,
@@ -39,23 +39,23 @@
         },
         "4": {
           "job": null,
-          "n": 2,
-          "plate": 1,
-          "switch": 1
+          "n": 0,
+          "plate": 0,
+          "switch": 0
         }
       },
       "1": {
         "0": {
           "job": null,
           "n": 4,
-          "plate": 1,
-          "switch": 3
+          "plate": 2,
+          "switch": 2
         },
         "1": {
           "job": null,
-          "n": 3,
+          "n": 4,
           "plate": 1,
-          "switch": 2
+          "switch": 3
         },
         "2": {
           "job": null,
@@ -65,8 +65,8 @@
         },
         "3": {
           "job": null,
-          "n": 1,
-          "plate": 1,
+          "n": 0,
+          "plate": 0,
           "switch": 0
         },
         "4": {
@@ -79,12 +79,12 @@
     }
   },
   "stats": {
-    "validation_messages": 31796,
-    "heldout_messages": 126262,
+    "validation_messages": 9448,
+    "heldout_messages": 29680,
     "heldout_labeled": 28,
-    "position_job_accuracy": 0.5357142857142857,
+    "position_job_accuracy": 0.35714285714285715,
     "symbol_job_accuracy": null,
-    "clue_accuracy": 0.50125,
+    "clue_accuracy": 0.481875,
     "clue_predictions": 1600,
     "eligible": 800,
     "completed": 800,
@@ -102,6 +102,5 @@
     "complement_rate": null,
     "predicts_job": false,
     "changes_partner": false
-  },
-  "counts_status": "computed before the first-contact fix; corrected counts pending."
+  }
 }

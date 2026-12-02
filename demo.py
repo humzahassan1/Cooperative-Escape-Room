@@ -8,14 +8,26 @@ import secrets
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--controller',choices=['manual','scripted','ppo','options','free','map','roles','plate'],default='scripted')
+    parser.add_argument('--controller',choices=['manual','scripted','relay-imitation','ppo','options','routes','free','map','roles','plate'],default='scripted')
     parser.add_argument('--checkpoint'); parser.add_argument('--seed',type=int)
     parser.add_argument('--replay')
     parser.add_argument('--campaign',action='store_true',help='Play the vault followed by the relay chamber')
     parser.add_argument('--relay',action='store_true',help='Start directly in the relay chamber')
     parser.add_argument('--screenshot'); parser.add_argument('--frames',type=int,default=0)
     args=parser.parse_args()
-    if (args.campaign or args.relay) and args.controller not in ('scripted','manual'):
+    if args.controller == 'relay-imitation':
+        from pathlib import Path
+        from relay_imitation import RelayImitation
+        if args.campaign:
+            parser.error('Relay imitation starts in stage two. Omit --campaign.')
+        args.relay = True
+        relay_policy = RelayImitation.load(args.checkpoint or Path(__file__).with_name('runs') / 'relay_imitation' / 'policy.npz')
+    learned_campaign = args.campaign and args.controller == 'routes' and not args.relay
+    if learned_campaign:
+        from pathlib import Path
+        from relay_imitation import RelayImitation
+        relay_policy = RelayImitation.load(Path(__file__).with_name('runs') / 'relay_imitation' / 'policy.npz')
+    if (args.campaign or args.relay) and not learned_campaign and args.controller not in ('scripted','manual','relay-imitation'):
         parser.error('Relay uses seven actions; use manual or scripted playback.')
     from relay_room import RelayRoom
     round_seed = args.seed if args.seed is not None else secrets.randbits(32)
@@ -56,13 +68,15 @@ def main():
     if args.controller=='plate':
         from plate_signal import PlateRoom, plate_actions, load_tables
         plate_tables = load_tables()
-    if args.controller=='options':
+    if args.controller in ('options','routes'):
         import json
         from pathlib import Path
         from options_rl import Controller
         if not args.checkpoint: parser.error('--checkpoint is required for learned goals')
         data=json.loads(Path(args.checkpoint).read_text())
         communication=data['channel']
+        if args.controller == 'routes':
+            from coordinated_routes import CoordinatedController as Controller
         learned_goals=Controller(data['tables'],communication)
     if args.controller=='ppo':
         if not args.checkpoint: parser.error('--checkpoint is required for PPO')
@@ -112,7 +126,7 @@ def main():
         if actions is None:
             walls=env.config.get('walls', ())
             if isinstance(env,RelayRoom):
-                actions=env.reference_actions()
+                actions=relay_policy.act(obs) if learned_campaign or args.controller == 'relay-imitation' else env.reference_actions()
             elif args.controller=='roles':
                 recorded = getattr(env, 'replay_actions', None)
                 if recorded is not None and env.replay_index < len(recorded):
@@ -129,7 +143,7 @@ def main():
                 actions=moves(map_policy,obs)
             elif args.controller=='free':
                 actions=free_policy.act(obs)
-            elif args.controller=='options':
+            elif args.controller in ('options','routes'):
                 actions=learned_goals.act(obs,walls)
             elif args.controller=='scripted':
                 actions=scripted(obs,walls)
@@ -174,7 +188,9 @@ def main():
                 next_room()
             elif not env.done and accumulator>=1/speed:
                 advance(); accumulator=0
-        mode = {'manual':'Manual','scripted':'Scripted','ppo':'Trained PPO','options':'Learned cooperation','free':'Learned moves','map':'Full-map PPO','plate':'Plate signal demo','roles':'Role coordination' if communication else 'Role coordination silent'}[args.controller]
+        mode = {'manual':'Manual','relay-imitation':'Learned relay handoff','scripted':'Scripted','ppo':'Trained PPO','options':'Learned cooperation','routes':'Learned goals + coordinated routes','free':'Learned moves','map':'Full-map PPO','plate':'Plate signal demo','roles':'Role coordination' if communication else 'Role coordination silent'}[args.controller]
+        if learned_campaign and isinstance(env, RelayRoom):
+            mode = 'Learned relay handoff'
         view.draw(screen, env, mode, round_seed, speed, paused, selected)
         pygame.display.flip(); frames+=1
         if args.screenshot and frames==1: pygame.image.save(screen,args.screenshot)

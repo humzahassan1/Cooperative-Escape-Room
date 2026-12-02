@@ -6,7 +6,10 @@ silence plus four anonymous symbols. Nothing in the training code gives those
 symbols a meaning.
 """
 import argparse
+import hashlib
 import json
+import os
+import tempfile
 import time
 from pathlib import Path
 import numpy as np
@@ -499,7 +502,17 @@ def summarize_episodes(records, seed, communication, steps):
 def save_model(model, path, payload):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(dict(model=model.state_dict(), **payload), path)
+    atomic_save(dict(model=model.state_dict(), **payload), path)
+
+
+def atomic_save(payload, path):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+    try:
+        torch.save(payload, temporary)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def load_role(path):
@@ -511,7 +524,7 @@ def load_role(path):
 
 
 def train(out, seed=7, steps=1_048_576, communication=True, num_envs=16, rollout=128,
-          layouts=None, periodic_eval=True, final_eval=True):
+          layouts=None, periodic_eval=True, final_eval=True, resume=False):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(seed)
@@ -530,6 +543,15 @@ def train(out, seed=7, steps=1_048_576, communication=True, num_envs=16, rollout
         validation_layout_seeds=[20000, 20024], test_layout_seeds=[21000, 21099],
         architecture='shared conv encoder, 64-unit GRU, separate memory, primitive moves, 5 messages',
     )
+    recovery = out / 'training_state.pt'
+    layout_hash = hashlib.sha256(json.dumps(layouts, sort_keys=True).encode()).hexdigest()
+    state = None
+    if resume:
+        if not recovery.exists():
+            raise FileNotFoundError(f'No resumable training state in {out}')
+        state = torch.load(recovery, map_location='cpu', weights_only=False)
+        if state['config'] != config or state['layout_hash'] != layout_hash:
+            raise ValueError('Resume requires the original configuration and training layouts')
     (out / 'config.json').write_text(json.dumps(config, indent=2))
     (out / 'command.txt').write_text(
         f'python role_ppo.py train --seed {seed} --steps {steps}'
@@ -555,7 +577,21 @@ def train(out, seed=7, steps=1_048_576, communication=True, num_envs=16, rollout
     started = time.perf_counter()
     iterations = int(np.ceil(steps / (num_envs * rollout)))
     global_step = 0
-    for iteration in range(1, iterations + 1):
+    first_iteration = 1
+    if state is not None:
+        model.load_state_dict(state['model'])
+        optimizer.load_state_dict(state['optimizer'])
+        rng.bit_generator.state = state['numpy_rng']
+        torch.set_rng_state(state['torch_rng'])
+        for env, saved in zip(envs, state['rooms']):
+            vars(env).update(saved)
+        observations = [env.observations() for env in envs]
+        hidden, bonus_paid = state['hidden'], state['bonus_paid']
+        episode_return, logs = state['episode_return'], state['logs']
+        global_step = state['steps']
+        first_iteration = state['iteration'] + 1
+        started -= logs[-1]['elapsed_seconds']
+    for iteration in range(first_iteration, iterations + 1):
         boards = torch.zeros((rollout, num_envs, 2, CHANNELS, HEIGHT, WIDTH))
         extras = torch.zeros((rollout, num_envs, 2, EXTRAS))
         actions = torch.zeros((rollout, num_envs, 2, 2), dtype=torch.long)
@@ -662,8 +698,16 @@ def train(out, seed=7, steps=1_048_576, communication=True, num_envs=16, rollout
             row['val_unlocked'] = sum(item['unlocked'] for item in val_records)
             row['val_escaped'] = sum(item['outcome'] == 'success' for item in val_records)
         logs.append(row)
+        atomic_save(dict(config=config, layout_hash=layout_hash, iteration=iteration,
+                         steps=global_step, model=model.state_dict(), optimizer=optimizer.state_dict(),
+                         numpy_rng=rng.bit_generator.state, torch_rng=torch.get_rng_state(),
+                         rooms=[vars(env) for env in envs], hidden=hidden, bonus_paid=bonus_paid,
+                         episode_return=episode_return, logs=logs), recovery)
+        # The recovery record is authoritative if a stop interrupts journal writing.
         (out / 'training.json').write_text(json.dumps(logs))
         print(json.dumps({key: row[key] for key in row if key != 'roles'}), flush=True)
+    if first_iteration > iterations:
+        (out / 'training.json').write_text(json.dumps(logs))
     if torch.equal(initial, model.actor.weight):
         raise RuntimeError('policy weights did not change during training')
     payload = dict(config=config, steps=global_step, seed=int(seed), communication=bool(communication),
@@ -1223,7 +1267,38 @@ def report(root=ROOT):
     return summary
 
 
-def experiment(steps=1_048_576):
+def experiment_action(folder, seed, communication, steps):
+    """Identify reusable training work, including checkpoints from older releases."""
+    checkpoint = folder / 'checkpoint.pt'
+    recovery = folder / 'training_state.pt'
+    if recovery.exists() or checkpoint.exists():
+        # A new training attempt can leave an older final model in the same directory.
+        path = recovery if recovery.exists() else checkpoint
+        payload = torch.load(path, map_location='cpu', weights_only=False)
+        config = payload['config']
+        if (config['seed'], config['communication'], config['total_steps']) != (seed, communication, steps):
+            raise ValueError(f'{path} belongs to a different training configuration')
+        if path == recovery:
+            return 'resume'
+        if payload['steps'] < steps:
+            raise ValueError(f'{path} is incomplete and has no recovery state')
+        return 'reuse'
+    if (folder / 'training.json').exists():
+        return 'restart from legacy log'
+    return 'train'
+
+
+def experiment(steps=1_048_576, resume=False, plan=False):
+    schedule = []
+    for seed in (7, 8, 9):
+        for communication, name in ((True, 'comm'), (False, 'silent')):
+            folder = ROOT / f'seed{seed}_{name}'
+            action = experiment_action(folder, seed, communication, steps) if resume or plan else 'train'
+            schedule.append((folder, seed, communication, action))
+    if plan:
+        for folder, _, _, action in schedule:
+            print(f'{folder.name}: {action}')
+        return
     ROOT.mkdir(parents=True, exist_ok=True)
     commands = [
         'python role_ppo.py smoke',
@@ -1237,14 +1312,20 @@ def experiment(steps=1_048_576):
         'python demo.py --controller roles --checkpoint runs/role_coordination/seed7_comm/checkpoint.pt --replay runs/role_coordination/replay.json',
     ]
     (ROOT / 'commands.txt').write_text('\n'.join(commands) + '\n')
-    smoke()
-    for seed in (7, 8, 9):
-        for communication, name in ((True, 'comm'), (False, 'silent')):
-            folder = ROOT / f'seed{seed}_{name}'
-            train(folder, seed=seed, steps=steps, communication=communication)
-            model, _ = load_role(folder / 'checkpoint.pt')
-            paired_roles(model, communication, folder)
-            diagnose(model, communication, folder)
+    if not resume:
+        smoke()
+    for folder, seed, communication, action in schedule:
+        if action == 'restart from legacy log':
+            backup = folder / 'training.before_recovery.json'
+            if not backup.exists():
+                backup.write_bytes((folder / 'training.json').read_bytes())
+        if action != 'reuse':
+            train(folder, seed=seed, steps=steps, communication=communication, resume=action == 'resume',
+                  final_eval=False)
+        model, payload = load_role(folder / 'checkpoint.pt')
+        evaluate(model, seed, communication, payload['steps'], folder)
+        paired_roles(model, communication, folder)
+        diagnose(model, communication, folder)
     return report(ROOT)
 
 
@@ -1258,6 +1339,7 @@ def main():
     train_parser.add_argument('--steps', type=int, default=1_048_576)
     train_parser.add_argument('--out', required=True)
     train_parser.add_argument('--no-communication', action='store_true')
+    train_parser.add_argument('--resume', action='store_true', help='Continue from the last saved PPO update')
     evaluate_parser = sub.add_parser('evaluate')
     evaluate_parser.add_argument('--checkpoint', required=True)
     paired_parser = sub.add_parser('paired')
@@ -1267,11 +1349,13 @@ def main():
     sub.add_parser('report')
     experiment_parser = sub.add_parser('experiment')
     experiment_parser.add_argument('--steps', type=int, default=1_048_576)
+    experiment_parser.add_argument('--resume', action='store_true', help='Reuse matching training checkpoints')
+    experiment_parser.add_argument('--plan', action='store_true', help='Show recovery actions without running training or evaluation')
     args = parser.parse_args()
     if args.command == 'smoke':
         smoke(args.steps)
     elif args.command == 'train':
-        train(args.out, seed=args.seed, steps=args.steps, communication=not args.no_communication)
+        train(args.out, seed=args.seed, steps=args.steps, communication=not args.no_communication, resume=args.resume)
     elif args.command == 'evaluate':
         model, payload = load_role(args.checkpoint)
         evaluate(model, payload['seed'], payload['communication'], payload['steps'], Path(args.checkpoint).parent)
@@ -1284,7 +1368,7 @@ def main():
     elif args.command == 'report':
         report()
     else:
-        experiment(args.steps)
+        experiment(args.steps, resume=args.resume, plan=args.plan)
 
 
 if __name__ == '__main__':

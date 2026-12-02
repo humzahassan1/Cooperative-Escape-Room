@@ -1,0 +1,601 @@
+layout,clue,mode,outcome,unlock_step,final_step
+81000,0,normal,success,8,16
+81000,0,swapped,wrong switch,,6
+81000,0,silenced,timeout,,100
+81000,1,normal,success,6,12
+81000,1,swapped,wrong switch,,8
+81000,1,silenced,timeout,,100
+81001,0,normal,success,7,14
+81001,0,swapped,wrong switch,,5
+81001,0,silenced,timeout,,100
+81001,1,normal,success,5,15
+81001,1,swapped,wrong switch,,7
+81001,1,silenced,timeout,,100
+81002,0,normal,success,6,16
+81002,0,swapped,wrong switch,,7
+81002,0,silenced,timeout,,100
+81002,1,normal,success,7,17
+81002,1,swapped,wrong switch,,6
+81002,1,silenced,timeout,,100
+81003,0,normal,success,6,14
+81003,0,swapped,wrong switch,,9
+81003,0,silenced,timeout,,100
+81003,1,normal,success,9,19
+81003,1,swapped,wrong switch,,6
+81003,1,silenced,timeout,,100
+81004,0,normal,success,6,12
+81004,0,swapped,wrong switch,,10
+81004,0,silenced,timeout,,100
+81004,1,normal,success,10,16
+81004,1,swapped,wrong switch,,6
+81004,1,silenced,timeout,,100
+81005,0,normal,success,10,16
+81005,0,swapped,wrong switch,,10
+81005,0,silenced,timeout,,100
+81005,1,normal,success,10,16
+81005,1,swapped,wrong switch,,10
+81005,1,silenced,timeout,,100
+81006,0,normal,success,8,14
+81006,0,swapped,wrong switch,,8
+81006,0,silenced,timeout,,100
+81006,1,normal,success,8,12
+81006,1,swapped,wrong switch,,8
+81006,1,silenced,timeout,,100
+81007,0,normal,success,9,12
+81007,0,swapped,wrong switch,,9
+81007,0,silenced,timeout,,100
+81007,1,normal,success,9,14
+81007,1,swapped,wrong switch,,9
+81007,1,silenced,timeout,,100
+81008,0,normal,success,11,13
+81008,0,swapped,wrong switch,,11
+81008,0,silenced,timeout,,100
+81008,1,normal,success,11,16
+81008,1,swapped,wrong switch,,11
+81008,1,silenced,timeout,,100
+81009,0,normal,timeout,,100
+81009,0,swapped,timeout,,100
+81009,0,silenced,timeout,,100
+81009,1,normal,timeout,,100
+81009,1,swapped,timeout,,100
+81009,1,silenced,timeout,,100
+81010,0,normal,success,4,7
+81010,0,swapped,wrong switch,,7
+81010,0,silenced,timeout,,100
+81010,1,normal,success,7,14
+81010,1,swapped,wrong switch,,4
+81010,1,silenced,timeout,,100
+81011,0,normal,success,6,14
+81011,0,swapped,wrong switch,,3
+81011,0,silenced,timeout,,100
+81011,1,normal,success,3,14
+81011,1,swapped,wrong switch,,6
+81011,1,silenced,timeout,,100
+81012,0,normal,success,7,15
+81012,0,swapped,wrong switch,,7
+81012,0,silenced,timeout,,100
+81012,1,normal,success,7,15
+81012,1,swapped,wrong switch,,7
+81012,1,silenced,timeout,,100
+81013,0,normal,success,7,13
+81013,0,swapped,wrong switch,,8
+81013,0,silenced,timeout,,100
+81013,1,normal,success,8,14
+81013,1,swapped,wrong switch,,7
+81013,1,silenced,timeout,,100
+81014,0,normal,success,4,9
+81014,0,swapped,wrong switch,,6
+81014,0,silenced,timeout,,100
+81014,1,normal,success,6,11
+81014,1,swapped,wrong switch,,4
+81014,1,silenced,timeout,,100
+81015,0,normal,success,9,15
+81015,0,swapped,timeout,,100
+81015,0,silenced,timeout,,100
+81015,1,normal,timeout,,100
+81015,1,swapped,wrong switch,,9
+81015,1,silenced,timeout,,100
+81016,0,normal,success,7,13
+81016,0,swapped,wrong switch,,9
+81016,0,silenced,timeout,,100
+81016,1,normal,success,9,16
+81016,1,swapped,wrong switch,,7
+81016,1,silenced,timeout,,100
+81017,0,normal,success,11,16
+81017,0,swapped,wrong switch,,5
+81017,0,silenced,timeout,,100
+81017,1,normal,success,5,12
+81017,1,swapped,wrong switch,,11
+81017,1,silenced,timeout,,100
+81018,0,normal,success,5,11
+81018,0,swapped,wrong switch,,11
+81018,0,silenced,timeout,,100
+81018,1,normal,success,11,20
+81018,1,swapped,wrong switch,,5
+81018,1,silenced,timeout,,100
+81019,0,normal,success,7,17
+81019,0,swapped,wrong switch,,8
+81019,0,silenced,timeout,,100
+81019,1,normal,success,8,16
+81019,1,swapped,wrong switch,,7
+81019,1,silenced,timeout,,100
+81020,0,normal,success,8,11
+81020,0,swapped,wrong switch,,7
+81020,0,silenced,timeout,,100
+81020,1,normal,success,7,10
+81020,1,swapped,wrong switch,,8
+81020,1,silenced,timeout,,100
+81021,0,normal,success,10,15
+81021,0,swapped,wrong switch,,15
+81021,0,silenced,timeout,,100
+81021,1,normal,success,15,19
+81021,1,swapped,wrong switch,,10
+81021,1,silenced,timeout,,100
+81022,0,normal,success,7,12
+81022,0,swapped,timeout,,100
+81022,0,silenced,timeout,,100
+81022,1,normal,timeout,,100
+81022,1,swapped,wrong switch,,7
+81022,1,silenced,timeout,,100
+81023,0,normal,success,5,11
+81023,0,swapped,wrong switch,,10
+81023,0,silenced,timeout,,100
+81023,1,normal,success,10,17
+81023,1,swapped,wrong switch,,5
+81023,1,silenced,timeout,,100
+81024,0,normal,success,5,8
+81024,0,swapped,wrong switch,,4
+81024,0,silenced,timeout,,100
+81024,1,normal,success,4,7
+81024,1,swapped,wrong switch,,5
+81024,1,silenced,timeout,,100
+81025,0,normal,success,7,10
+81025,0,swapped,wrong switch,,7
+81025,0,silenced,timeout,,100
+81025,1,normal,success,7,13
+81025,1,swapped,wrong switch,,7
+81025,1,silenced,timeout,,100
+81026,0,normal,success,5,7
+81026,0,swapped,wrong switch,,4
+81026,0,silenced,timeout,,100
+81026,1,normal,success,4,8
+81026,1,swapped,wrong switch,,5
+81026,1,silenced,timeout,,100
+81027,0,normal,success,10,17
+81027,0,swapped,wrong switch,,10
+81027,0,silenced,timeout,,100
+81027,1,normal,success,10,17
+81027,1,swapped,wrong switch,,10
+81027,1,silenced,timeout,,100
+81028,0,normal,success,5,16
+81028,0,swapped,wrong switch,,8
+81028,0,silenced,timeout,,100
+81028,1,normal,success,8,19
+81028,1,swapped,wrong switch,,5
+81028,1,silenced,timeout,,100
+81029,0,normal,success,4,8
+81029,0,swapped,wrong switch,,5
+81029,0,silenced,timeout,,100
+81029,1,normal,success,5,9
+81029,1,swapped,wrong switch,,4
+81029,1,silenced,timeout,,100
+81030,0,normal,success,4,11
+81030,0,swapped,timeout,,100
+81030,0,silenced,timeout,,100
+81030,1,normal,timeout,,100
+81030,1,swapped,wrong switch,,4
+81030,1,silenced,timeout,,100
+81031,0,normal,timeout,,100
+81031,0,swapped,timeout,,100
+81031,0,silenced,timeout,,100
+81031,1,normal,timeout,,100
+81031,1,swapped,timeout,,100
+81031,1,silenced,timeout,,100
+81032,0,normal,success,14,19
+81032,0,swapped,wrong switch,,16
+81032,0,silenced,timeout,,100
+81032,1,normal,success,16,18
+81032,1,swapped,wrong switch,,14
+81032,1,silenced,timeout,,100
+81033,0,normal,timeout,,100
+81033,0,swapped,timeout,,100
+81033,0,silenced,timeout,,100
+81033,1,normal,timeout,,100
+81033,1,swapped,timeout,,100
+81033,1,silenced,timeout,,100
+81034,0,normal,success,14,19
+81034,0,swapped,wrong switch,,6
+81034,0,silenced,timeout,,100
+81034,1,normal,success,6,10
+81034,1,swapped,wrong switch,,14
+81034,1,silenced,timeout,,100
+81035,0,normal,success,6,15
+81035,0,swapped,wrong switch,,6
+81035,0,silenced,timeout,,100
+81035,1,normal,success,6,13
+81035,1,swapped,wrong switch,,6
+81035,1,silenced,timeout,,100
+81036,0,normal,success,12,22
+81036,0,swapped,wrong switch,,3
+81036,0,silenced,timeout,,100
+81036,1,normal,success,3,6
+81036,1,swapped,wrong switch,,12
+81036,1,silenced,timeout,,100
+81037,0,normal,success,4,8
+81037,0,swapped,wrong switch,,4
+81037,0,silenced,timeout,,100
+81037,1,normal,success,4,8
+81037,1,swapped,wrong switch,,4
+81037,1,silenced,timeout,,100
+81038,0,normal,success,12,25
+81038,0,swapped,wrong switch,,8
+81038,0,silenced,timeout,,100
+81038,1,normal,success,8,17
+81038,1,swapped,wrong switch,,12
+81038,1,silenced,timeout,,100
+81039,0,normal,success,8,16
+81039,0,swapped,wrong switch,,8
+81039,0,silenced,timeout,,100
+81039,1,normal,success,8,11
+81039,1,swapped,wrong switch,,8
+81039,1,silenced,timeout,,100
+81040,0,normal,success,10,18
+81040,0,swapped,wrong switch,,10
+81040,0,silenced,timeout,,100
+81040,1,normal,success,10,20
+81040,1,swapped,wrong switch,,10
+81040,1,silenced,timeout,,100
+81041,0,normal,success,7,9
+81041,0,swapped,wrong switch,,6
+81041,0,silenced,timeout,,100
+81041,1,normal,success,6,11
+81041,1,swapped,wrong switch,,7
+81041,1,silenced,timeout,,100
+81042,0,normal,success,6,11
+81042,0,swapped,wrong switch,,16
+81042,0,silenced,timeout,,100
+81042,1,normal,success,16,23
+81042,1,swapped,wrong switch,,6
+81042,1,silenced,timeout,,100
+81043,0,normal,success,6,11
+81043,0,swapped,wrong switch,,10
+81043,0,silenced,timeout,,100
+81043,1,normal,success,10,17
+81043,1,swapped,wrong switch,,6
+81043,1,silenced,timeout,,100
+81044,0,normal,success,7,11
+81044,0,swapped,wrong switch,,5
+81044,0,silenced,timeout,,100
+81044,1,normal,success,5,9
+81044,1,swapped,wrong switch,,7
+81044,1,silenced,timeout,,100
+81045,0,normal,success,5,11
+81045,0,swapped,wrong switch,,4
+81045,0,silenced,timeout,,100
+81045,1,normal,success,4,11
+81045,1,swapped,wrong switch,,5
+81045,1,silenced,timeout,,100
+81046,0,normal,success,7,12
+81046,0,swapped,wrong switch,,14
+81046,0,silenced,timeout,,100
+81046,1,normal,success,14,16
+81046,1,swapped,wrong switch,,7
+81046,1,silenced,timeout,,100
+81047,0,normal,success,8,14
+81047,0,swapped,wrong switch,,6
+81047,0,silenced,timeout,,100
+81047,1,normal,success,6,12
+81047,1,swapped,wrong switch,,8
+81047,1,silenced,timeout,,100
+81048,0,normal,success,10,18
+81048,0,swapped,wrong switch,,9
+81048,0,silenced,timeout,,100
+81048,1,normal,success,9,15
+81048,1,swapped,wrong switch,,10
+81048,1,silenced,timeout,,100
+81049,0,normal,timeout,,100
+81049,0,swapped,timeout,,100
+81049,0,silenced,timeout,,100
+81049,1,normal,timeout,,100
+81049,1,swapped,timeout,,100
+81049,1,silenced,timeout,,100
+81050,0,normal,success,12,18
+81050,0,swapped,wrong switch,,7
+81050,0,silenced,timeout,,100
+81050,1,normal,success,7,12
+81050,1,swapped,wrong switch,,12
+81050,1,silenced,timeout,,100
+81051,0,normal,success,5,8
+81051,0,swapped,wrong switch,,9
+81051,0,silenced,timeout,,100
+81051,1,normal,success,9,13
+81051,1,swapped,wrong switch,,5
+81051,1,silenced,timeout,,100
+81052,0,normal,success,5,9
+81052,0,swapped,wrong switch,,6
+81052,0,silenced,timeout,,100
+81052,1,normal,success,6,13
+81052,1,swapped,wrong switch,,5
+81052,1,silenced,timeout,,100
+81053,0,normal,success,4,11
+81053,0,swapped,wrong switch,,8
+81053,0,silenced,timeout,,100
+81053,1,normal,success,8,13
+81053,1,swapped,wrong switch,,4
+81053,1,silenced,timeout,,100
+81054,0,normal,success,12,21
+81054,0,swapped,wrong switch,,13
+81054,0,silenced,timeout,,100
+81054,1,normal,success,13,21
+81054,1,swapped,wrong switch,,12
+81054,1,silenced,timeout,,100
+81055,0,normal,success,6,14
+81055,0,swapped,wrong switch,,7
+81055,0,silenced,timeout,,100
+81055,1,normal,success,7,17
+81055,1,swapped,wrong switch,,6
+81055,1,silenced,timeout,,100
+81056,0,normal,success,5,15
+81056,0,swapped,wrong switch,,5
+81056,0,silenced,timeout,,100
+81056,1,normal,success,5,15
+81056,1,swapped,wrong switch,,5
+81056,1,silenced,timeout,,100
+81057,0,normal,success,4,9
+81057,0,swapped,wrong switch,,7
+81057,0,silenced,timeout,,100
+81057,1,normal,success,7,15
+81057,1,swapped,wrong switch,,4
+81057,1,silenced,timeout,,100
+81058,0,normal,success,8,13
+81058,0,swapped,wrong switch,,8
+81058,0,silenced,timeout,,100
+81058,1,normal,success,8,12
+81058,1,swapped,wrong switch,,8
+81058,1,silenced,timeout,,100
+81059,0,normal,success,10,15
+81059,0,swapped,wrong switch,,5
+81059,0,silenced,timeout,,100
+81059,1,normal,success,5,11
+81059,1,swapped,wrong switch,,10
+81059,1,silenced,timeout,,100
+81060,0,normal,success,4,9
+81060,0,swapped,wrong switch,,8
+81060,0,silenced,timeout,,100
+81060,1,normal,success,8,16
+81060,1,swapped,wrong switch,,4
+81060,1,silenced,timeout,,100
+81061,0,normal,success,5,9
+81061,0,swapped,wrong switch,,14
+81061,0,silenced,timeout,,100
+81061,1,normal,success,14,20
+81061,1,swapped,wrong switch,,5
+81061,1,silenced,timeout,,100
+81062,0,normal,success,6,12
+81062,0,swapped,wrong switch,,7
+81062,0,silenced,timeout,,100
+81062,1,normal,success,7,15
+81062,1,swapped,wrong switch,,6
+81062,1,silenced,timeout,,100
+81063,0,normal,success,9,14
+81063,0,swapped,wrong switch,,14
+81063,0,silenced,timeout,,100
+81063,1,normal,success,14,18
+81063,1,swapped,wrong switch,,9
+81063,1,silenced,timeout,,100
+81064,0,normal,success,8,11
+81064,0,swapped,wrong switch,,9
+81064,0,silenced,timeout,,100
+81064,1,normal,success,9,12
+81064,1,swapped,wrong switch,,8
+81064,1,silenced,timeout,,100
+81065,0,normal,success,7,19
+81065,0,swapped,wrong switch,,3
+81065,0,silenced,timeout,,100
+81065,1,normal,success,3,12
+81065,1,swapped,wrong switch,,7
+81065,1,silenced,timeout,,100
+81066,0,normal,success,7,14
+81066,0,swapped,wrong switch,,7
+81066,0,silenced,timeout,,100
+81066,1,normal,success,7,18
+81066,1,swapped,wrong switch,,7
+81066,1,silenced,timeout,,100
+81067,0,normal,success,8,14
+81067,0,swapped,wrong switch,,7
+81067,0,silenced,timeout,,100
+81067,1,normal,success,7,12
+81067,1,swapped,wrong switch,,8
+81067,1,silenced,timeout,,100
+81068,0,normal,success,9,13
+81068,0,swapped,wrong switch,,3
+81068,0,silenced,timeout,,100
+81068,1,normal,success,3,6
+81068,1,swapped,wrong switch,,9
+81068,1,silenced,timeout,,100
+81069,0,normal,success,7,13
+81069,0,swapped,wrong switch,,9
+81069,0,silenced,timeout,,100
+81069,1,normal,success,9,13
+81069,1,swapped,wrong switch,,7
+81069,1,silenced,timeout,,100
+81070,0,normal,success,6,12
+81070,0,swapped,wrong switch,,6
+81070,0,silenced,timeout,,100
+81070,1,normal,success,6,14
+81070,1,swapped,wrong switch,,6
+81070,1,silenced,timeout,,100
+81071,0,normal,success,11,18
+81071,0,swapped,wrong switch,,9
+81071,0,silenced,timeout,,100
+81071,1,normal,success,9,16
+81071,1,swapped,wrong switch,,11
+81071,1,silenced,timeout,,100
+81072,0,normal,success,6,10
+81072,0,swapped,wrong switch,,7
+81072,0,silenced,timeout,,100
+81072,1,normal,success,7,14
+81072,1,swapped,wrong switch,,6
+81072,1,silenced,timeout,,100
+81073,0,normal,success,11,20
+81073,0,swapped,wrong switch,,8
+81073,0,silenced,timeout,,100
+81073,1,normal,success,8,13
+81073,1,swapped,wrong switch,,11
+81073,1,silenced,timeout,,100
+81074,0,normal,success,6,13
+81074,0,swapped,wrong switch,,5
+81074,0,silenced,timeout,,100
+81074,1,normal,success,5,10
+81074,1,swapped,wrong switch,,6
+81074,1,silenced,timeout,,100
+81075,0,normal,success,4,9
+81075,0,swapped,wrong switch,,4
+81075,0,silenced,timeout,,100
+81075,1,normal,success,4,6
+81075,1,swapped,wrong switch,,4
+81075,1,silenced,timeout,,100
+81076,0,normal,success,8,14
+81076,0,swapped,wrong switch,,10
+81076,0,silenced,timeout,,100
+81076,1,normal,success,10,19
+81076,1,swapped,wrong switch,,8
+81076,1,silenced,timeout,,100
+81077,0,normal,success,4,9
+81077,0,swapped,wrong switch,,5
+81077,0,silenced,timeout,,100
+81077,1,normal,success,5,10
+81077,1,swapped,wrong switch,,4
+81077,1,silenced,timeout,,100
+81078,0,normal,success,5,11
+81078,0,swapped,wrong switch,,6
+81078,0,silenced,timeout,,100
+81078,1,normal,success,6,11
+81078,1,swapped,wrong switch,,5
+81078,1,silenced,timeout,,100
+81079,0,normal,timeout,,100
+81079,0,swapped,wrong switch,,7
+81079,0,silenced,timeout,,100
+81079,1,normal,success,7,11
+81079,1,swapped,timeout,,100
+81079,1,silenced,timeout,,100
+81080,0,normal,success,5,12
+81080,0,swapped,wrong switch,,6
+81080,0,silenced,timeout,,100
+81080,1,normal,success,6,13
+81080,1,swapped,wrong switch,,5
+81080,1,silenced,timeout,,100
+81081,0,normal,success,9,16
+81081,0,swapped,wrong switch,,5
+81081,0,silenced,timeout,,100
+81081,1,normal,success,5,10
+81081,1,swapped,wrong switch,,9
+81081,1,silenced,timeout,,100
+81082,0,normal,success,8,16
+81082,0,swapped,wrong switch,,8
+81082,0,silenced,timeout,,100
+81082,1,normal,success,8,16
+81082,1,swapped,wrong switch,,8
+81082,1,silenced,timeout,,100
+81083,0,normal,timeout,,100
+81083,0,swapped,timeout,,100
+81083,0,silenced,timeout,,100
+81083,1,normal,timeout,,100
+81083,1,swapped,timeout,,100
+81083,1,silenced,timeout,,100
+81084,0,normal,success,5,13
+81084,0,swapped,wrong switch,,5
+81084,0,silenced,timeout,,100
+81084,1,normal,success,5,10
+81084,1,swapped,wrong switch,,5
+81084,1,silenced,timeout,,100
+81085,0,normal,success,6,15
+81085,0,swapped,wrong switch,,6
+81085,0,silenced,timeout,,100
+81085,1,normal,success,6,17
+81085,1,swapped,wrong switch,,6
+81085,1,silenced,timeout,,100
+81086,0,normal,success,8,22
+81086,0,swapped,wrong switch,,10
+81086,0,silenced,timeout,,100
+81086,1,normal,success,10,24
+81086,1,swapped,wrong switch,,8
+81086,1,silenced,timeout,,100
+81087,0,normal,success,7,9
+81087,0,swapped,wrong switch,,7
+81087,0,silenced,timeout,,100
+81087,1,normal,success,7,13
+81087,1,swapped,wrong switch,,7
+81087,1,silenced,timeout,,100
+81088,0,normal,success,5,15
+81088,0,swapped,wrong switch,,9
+81088,0,silenced,timeout,,100
+81088,1,normal,success,9,21
+81088,1,swapped,wrong switch,,5
+81088,1,silenced,timeout,,100
+81089,0,normal,success,7,13
+81089,0,swapped,wrong switch,,7
+81089,0,silenced,timeout,,100
+81089,1,normal,success,7,12
+81089,1,swapped,wrong switch,,7
+81089,1,silenced,timeout,,100
+81090,0,normal,success,5,12
+81090,0,swapped,wrong switch,,7
+81090,0,silenced,timeout,,100
+81090,1,normal,success,7,16
+81090,1,swapped,wrong switch,,5
+81090,1,silenced,timeout,,100
+81091,0,normal,success,9,15
+81091,0,swapped,wrong switch,,7
+81091,0,silenced,timeout,,100
+81091,1,normal,success,7,16
+81091,1,swapped,wrong switch,,9
+81091,1,silenced,timeout,,100
+81092,0,normal,timeout,,100
+81092,0,swapped,timeout,,100
+81092,0,silenced,timeout,,100
+81092,1,normal,timeout,,100
+81092,1,swapped,timeout,,100
+81092,1,silenced,timeout,,100
+81093,0,normal,success,4,9
+81093,0,swapped,wrong switch,,6
+81093,0,silenced,timeout,,100
+81093,1,normal,success,6,13
+81093,1,swapped,wrong switch,,4
+81093,1,silenced,timeout,,100
+81094,0,normal,success,8,17
+81094,0,swapped,wrong switch,,8
+81094,0,silenced,timeout,,100
+81094,1,normal,success,8,15
+81094,1,swapped,wrong switch,,8
+81094,1,silenced,timeout,,100
+81095,0,normal,success,5,10
+81095,0,swapped,wrong switch,,5
+81095,0,silenced,timeout,,100
+81095,1,normal,success,5,11
+81095,1,swapped,wrong switch,,5
+81095,1,silenced,timeout,,100
+81096,0,normal,success,4,7
+81096,0,swapped,wrong switch,,10
+81096,0,silenced,timeout,,100
+81096,1,normal,success,10,17
+81096,1,swapped,wrong switch,,4
+81096,1,silenced,timeout,,100
+81097,0,normal,success,9,14
+81097,0,swapped,wrong switch,,5
+81097,0,silenced,timeout,,100
+81097,1,normal,success,5,15
+81097,1,swapped,wrong switch,,9
+81097,1,silenced,timeout,,100
+81098,0,normal,success,7,11
+81098,0,swapped,wrong switch,,7
+81098,0,silenced,timeout,,100
+81098,1,normal,success,7,11
+81098,1,swapped,wrong switch,,7
+81098,1,silenced,timeout,,100
+81099,0,normal,success,9,13
+81099,0,swapped,wrong switch,,9
+81099,0,silenced,timeout,,100
+81099,1,normal,success,9,13
+81099,1,swapped,wrong switch,,9
+81099,1,silenced,timeout,,100

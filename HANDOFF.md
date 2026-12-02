@@ -95,11 +95,9 @@ The messaging success is layout 21007, clue 0, recipient A, starts swapped. B he
 
 The one plate-holder change is layout 22028, clue 1, recipient B, starts swapped. Both variants unlocked and then timed out at step 100. In one variant B held the plate and A activated the switch. In the exchanged room those jobs were reversed. That is one observed job change. It is not a pair of escapes.
 
-On the messaging team the held-out diagnostic had 28 labeled sender-job rows, under the pre-registered minimum of 30. No frozen symbol reading was scored. Clue-from-symbol accuracy was 0.50125 on 1,600 predictions. Of 800 message interventions, the partner's next moves changed 13 times. Recorded role changes were 0, success disruptions were 0, and branches that contrasted two different job readings were 0. The saved conclusion is that there are too few labeled episodes to test intent. No intent signal is claimed. There is also no evidence here that the symbols carry the clue.
+The corrected diagnostic uses messages chosen before either agent first touched a mechanism. For the seed-7 messaging team this yielded 29,680 held-out messages. Only 28 sender-role rows had a known job, below the prespecified minimum of 30. The validation-derived symbol mapping predicted the clue correctly in 771 of 1,600 held-out predictions (48.2%). Across 800 message replacements, 13 changed the receiver's subsequent movement sequence. Zero changed its physical role or disrupted an escape. No eligible branch contrasted two symbols with different inferred job meanings. This run provides insufficient evidence that a symbol conveyed the sender's intended job.
 
-On the silent team the room delivered only silence, so the diagnostic had no alternate symbol to substitute (0 eligible branches). Position predicted the sender's job on 22 of 34 labeled rows. That baseline does not use a message. The silent run is the no-channel comparison, not a test of a learned code.
-
-The diagnostic counts above were computed before the first-contact fix; corrected counts pending. The escape counts in the table are unchanged.
+The silent-team diagnostic recorded 27,408 held-out messages, all delivered as silence. The position baseline predicted the sender's role on 20 of 34 labeled rows. There were zero eligible message replacements.
 
 ### What this branch does not yet have
 
@@ -114,6 +112,10 @@ python demo.py --controller roles --checkpoint runs/role_coordination/seed7_comm
 ```
 
 The two `train` commands repeat the finished seed 7 runs. Their checkpoints and evaluations are already in the folders above.
+
+### Resuming recurrent PPO training
+
+New runs write `training_state.pt` after every PPO update. To recover after interruption, repeat the original training command with `--resume`, keeping its seed, total steps, output directory and channel setting. The trainer checks the configuration and layout fingerprint. It restores the optimizer, agent memories, active rooms, partially accumulated returns and random generators. With default settings, one update covers 2,048 joint steps. The earlier interrupted seed-8 pilot predates recovery checkpoints and has only its learning curve.
 
 ## Course deliverables and ownership
 

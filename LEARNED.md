@@ -22,6 +22,18 @@ Swapping symbols preserves the two inputs B encountered during training but reve
 
 These results apply to agents with destination choices and a supplied navigator. They establish learned coordination within that design. They do not establish end-to-end learning of movement or the superiority of explicit messaging for agents free to learn other signaling mechanisms.
 
+## Can a sender work with another team's receiver?
+
+We paired each trained sender from seeds 7, 8 and 9 with each frozen receiver, including all six pairings that never trained together. Each agent kept its own locked- and unlocked-phase goal policies. On layouts 17000–17099 with both clues, all nine pairings escaped in 179/200 episodes and solved both clues on 85/100 layouts. Reversing the channel gave 0/200 for every pairing. Within these three saved teams the learned codes are mutually intelligible. The nine pairings reuse the same six agents and the same rooms, so they are dependent observations.
+
+Run `python crossplay.py --out crossplay.csv` to reproduce the [pair-by-pair results](runs/options/crossplay.csv).
+
+### Additional training seeds
+
+We then trained 20 messaging teams (consecutive seeds 10–29) with the original training procedure. Nine senders used seed 7’s symbol ordering and eleven reversed it. With their own receivers, 13 teams escaped in 179/200 episodes and seven in 87/200. When paired with the fixed seed-7 receiver, the nine same-order senders retained their original counts. All eleven opposite-order senders scored 0/200, including eight that escaped in 179/200 episodes with their own receiver. Teams can learn effective but incompatible conventions. The 179/200 result for the original three seeds also overstates the consistency of training across this larger set.
+
+Reproduce the [20-seed results](runs/options/convention_sweep.csv) with `python convention_sweep.py --out convention_sweep.csv`. Frozen greedy policies with identical action choices in every table share one evaluation on the same deterministic cases.
+
 ## Reproduce
 
 ```powershell

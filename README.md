@@ -1,6 +1,6 @@
 # Cooperative Escape Room
 
-Can two agents learn to solve a puzzle together, and does exchanging a private clue help? This Python project includes the playable room, six automatic controllers, trained checkpoints, and the experiments behind them. **Our clearest communication result:** when agents learned messages and destinations and had a built-in navigator, each of three trained teams escaped in 179/200 trials. Swapping the messages reduced every team to 0/200. Learning individual moves on unfamiliar maps remains open.
+Can two agents learn to solve a puzzle together, and does exchanging a private clue help? This Python project includes the playable room, automatic controllers, trained checkpoints, and the experiments behind them. **Our clearest communication result:** when agents learned messages and destinations and had a built-in navigator, each of three trained teams escaped in 179/200 trials. Swapping the messages reduced every team to 0/200. Learning individual moves on unfamiliar maps remains open.
 
 **Joining the project?** Start with the [partner handoff](HANDOFF.md) for the decisions, evidence, limitations, and the role-coordination experiment.
 
@@ -24,11 +24,34 @@ python -m venv .venv
 
 The agents start moving automatically. The launchers use the project virtual environment when available. CPU is sufficient. Checkpoints are included under [runs](runs/), and the environment generates its own data. On macOS or Linux, create a Python 3.12 virtual environment, install the same requirements, then run `python demo.py --controller options --checkpoint runs/options/seed7_comm.json` in that environment.
 
+## Coordinated routes
+
+Open **Watch Coordinated Routes.cmd** to watch the seed-7 team use its learned messages and destinations with a joint route planner. To start on a layout where separate routes can stall, run:
+
+```powershell
+python demo.py --controller routes --checkpoint runs/options/seed7_comm.json --seed 17009
+```
+
+The planner coordinates both agents' movement before the hatch opens. Across 100 original test layouts with both clues, the original navigator escaped in 179/200 episodes and the joint planner in 200/200. On 100 additional layouts (seeds 81000–81099), the counts were 184/200 and 200/200. Reversing the symbols produced a wrong-switch ending in every joint-planner episode on both sets.
+
+To reproduce the additional-layout comparison from the project folder, run both commands. Each CSV records the layout, clue, channel intervention, unlock step, terminal step and outcome.
+
+```powershell
+python audit_layouts.py . --first-layout 81000 --output original.csv
+python audit_layouts.py . --first-layout 81000 --coordinated --output coordinated.csv
+```
+
 ## Stage two: The Relay Chamber
+
+Open **Watch Learned Campaign.cmd** to see the learned message and destination policies solve the vault with coordinated navigation, then the imitation policy handle the relay handoff. Both stages use the same room seed. After the relay escape, the next round starts in the vault with a new seed.
 
 Open **Watch Two Stages.cmd** to watch the scripted crew escape the vault and enter the relay chamber. **Play Relay Chamber.cmd** starts manual play directly in stage two. Use **E** to pick up the fuse, bring both agents to the opposite sides of the central grille, press **F** as the carrier to pass it, then use **E** on the socket. Installing the fuse opens the grille and hatch so both agents can exit. Either character can start on the supply side. For manual play across both stages, use `python demo.py --controller manual --campaign` and press R after clearing stage one.
 
-For training integration, `RelayRoom` in `relay_room.py` provides the joint reset/step API and seven movement choices (pass = 6). Its 450-float observation encodes walls, loose fuse, socket, grille, exit, both agents, inventory, power, escapes, time and message. The channel has three symbols. Stage two currently has a scripted reference; existing checkpoints were trained with different action or observation semantics. Rewards are shared: -0.01 per step, +1 for installing power, +5 for both escaping. Passing gives no repeatable reward.
+For training integration, `RelayRoom` in `relay_room.py` provides the joint reset/step API and seven movement choices (pass = 6). Its 450-float observation encodes walls, loose fuse, socket, grille, exit, both agents, inventory, power, escapes, time and message. The channel has three symbols. The scripted reference supplies demonstrations for a separate stage-two imitation policy. Rewards are shared: -0.01 per step, +1 for installing power, +5 for both escaping. Passing gives no repeatable reward.
+
+Open **Watch Learned Relay.cmd** or run `python demo.py --controller relay-imitation` to watch the shared nearest-neighbor policy. Both agents choose primitive moves from their observations and send silence. Its features reflect left/right layouts into one orientation and retain socket height when the carrier is on the receiving side. The saved policy learned from scripted demonstrations on 12 of the generator’s 16 configurations. It escaped on all 12 and on the four omitted configurations. Those four informed feature development. A leave-one-height-pair-out check also solved all four omitted configurations in each of four folds. These checks cover the current generator’s fixed geometry.
+
+Rebuild the policy with `python relay_imitation.py --out runs/relay_imitation/policy.npz`.
 
 ## Choose a demo
 
