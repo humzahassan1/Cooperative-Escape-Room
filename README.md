@@ -29,3 +29,7 @@ The first command reproduces Table 1. The second runs the 20-team experiment for
 ~~~
 
 Rooms are generated from seeds. See the [saved policies and data](runs/options/), [experiment notes](LEARNED.md), [role-learning results](HANDOFF.md), [PPO credits](ATTRIBUTION.md), and [art credits](assets/vault/ART.md).
+
+## Acknowledgment
+
+We used OpenAI Codex to help write and test code, run and analyze simulations, prepare demo materials, and draft the report.
