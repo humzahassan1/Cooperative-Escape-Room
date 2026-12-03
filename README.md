@@ -42,7 +42,7 @@ The first command reproduces Table 1. The second runs the 20-team experiment for
 .\.venv\Scripts\python.exe -m unittest discover
 ~~~
 
-Rooms are generated from seeds. See the [saved policies and data](runs/options/), [experiment notes](LEARNED.md), [role-learning results](HANDOFF.md), [PPO credits](ATTRIBUTION.md), and [art credits](assets/vault/ART.md).
+Rooms are generated from seeds. See the [saved policies and data](runs/options/), [experiment notes](LEARNED.md), [role-learning results](runs/role_coordination/), [PPO credits](ATTRIBUTION.md), and [art credits](assets/vault/ART.md).
 
 ## Acknowledgment
 
