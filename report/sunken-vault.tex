@@ -1,0 +1,76 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2024}
+\usepackage{booktabs,hyperref}
+\title{Can two agents learn what a signal means?\\A cooperative escape room experiment}
+\author{Arman MansoorUl Hassan\\PID 730668694 \And Humza Hassan\\PID 730663912}
+\begin{document}
+\maketitle
+\begin{abstract}
+We built a two-player escape room where one agent sees a clue and the other has to act on it. The agents can send two symbols, and we never tell them what either one means. Three teams escaped in 179 of 200 trials each. When we reversed the symbols, all three scored zero on the same trials. We then trained 20 more teams. Eleven learned the opposite code from our first team. Eight of those eleven escaped 179 times with their own partner and zero times with the first team's receiver. A signal can work well inside a team and mean something else to a new partner. These results use a built-in navigator.
+\end{abstract}
+\section{Why an escape room?}
+Imagine you know which switch opens a door, but you have to stay on a pressure plate across the room. Your partner can reach either switch. You can send a one or a two, and neither of you agreed ahead of time on what those numbers mean. Could you work out a code just from getting out of the room together?
+
+That is the problem in our game, The Sunken Vault. Agent A is a brass diver and agent B is a mechanical crab. A sees which of two switches is correct. B gets no clue. If A holds the plate while B presses the correct switch, the hatch opens. Pressing the wrong switch ends the round. To win, both agents have to get out within 100 steps.
+
+Did B actually use what A sent? Just watching a successful game leaves that question open. We can replay the same room with the same agents and change only the symbol that B receives. We can also give A a new partner to find out whether different teams learned the same code.
+\newpage
+\section{How the agents learn}
+Before the hatch opens, each agent chooses a destination from four places: the plate, switch one, switch two, or the exit. A chooses a symbol and a destination based on the clue. B chooses its destination based on the symbol it receives one step later. Once the hatch opens, each agent chooses its exit-phase destination. A built-in pathfinder uses breadth-first search to turn each choice into a movement step. It checks walls and the other agent's position. When an agent reaches its chosen switch, the controller tells it to press it.
+
+\paragraph{Learning from a shared score.} We used five tables: one for A's signal, two for the agents' first destinations, and two for where they go after the hatch opens. Training starts with small random scores. The agents sample choices from the tables and get the same total reward from the round. If a result is better than the running average, the update makes those choices more likely for the same inputs. We used the policy-gradient update described by Williams \cite{williams}. That way we never had to teach a rule like ``one means switch one.'' Each training seed ran for 500 batches of 128 joint decisions on one fixed layout. We reused the outcome of repeated goal combinations to save simulation time. During testing, the agents always picked the highest-scoring choices.
+
+\paragraph{Related work.} Lowe et al.\ \cite{lowe} explain a problem with measuring communication. A sender can produce a message that matches something in the world even if the receiver ignores it. That distinction shaped our experiment. Seeing A send a one whenever it gets the first clue tells us about A. Changing what B receives and watching what B does tells us about the partnership.
+
+\paragraph{What we kept fixed.} We generated 100 unfamiliar layouts using seeds 17000 through 17099. The generator keeps rooms a scripted team can solve under both clues. We played each room twice, once per clue. In the first test we reversed the symbols. If A sent one, B received two, and vice versa. In a second test B received silence. For a baseline, we also trained teams with the channel disabled throughout. Those teams had a chance to adapt to silence. Silencing an already trained messaging team gave its receiver an input it had never used in training.
+
+We counted total escapes and rooms solved under both clues. That second count matters because a team that always picks one switch can still get some trials right. It cannot solve both versions of a room by guessing the same way.
+\newpage
+\section{What changed when we changed the signal?}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Training seed & Normal & Reversed & Silenced & Trained silent\\\midrule
+7 &179&0&0&93\\
+8 &179&0&93&1\\
+9 &179&0&93&93\\\bottomrule
+\end{tabular}
+
+\small Table 1. Escapes per 200 episodes. The first three columns use the same team within each row. The last column uses a team trained separately.
+\end{center}
+All three original messaging teams solved both clues on 85 of the 100 layouts. None of the teams trained in silence solved both clues on any layout. The clearest comparison in Table 1 is normal versus reversed delivery. B still gets a familiar symbol either way. What changes is which clue that symbol stands for.
+
+On layout 17000, A saw the clue for switch one and sent a one. With normal delivery, the hatch opened at step 8 and both agents were out by step 17. In the matching replay, B received a two and pressed the wrong switch at step 9. Across all 179 successful episodes for team 7, reversing delivery turned 170 escapes into wrong-switch endings and nine into timeouts.
+
+\paragraph{Can a different partner read the signal?} We paired each original sender with each original receiver. All nine pairs escaped 179 times. That looked like a shared code, but three training seeds gave us a small sample. We trained 20 additional teams using the same procedure and consecutive seeds 10 through 29. We tested each sender with its own partner and with seed 7's receiver on the same layouts.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Sender's code relative to seed 7 & Teams & Own receiver & Seed-7 receiver\\\midrule
+Same &5&179&179\\
+Same &4&87&87\\
+Reversed &8&179&0\\
+Reversed &3&87&0\\\bottomrule
+\end{tabular}
+
+\small Table 2. Each escape count is per team, out of 200 episodes.
+\end{center}
+Nine senders used the same code as seed 7 and eleven used the opposite code. Switching partners preserved every same-code team's score and dropped every opposite-code team's score to zero. Also, seven teams escaped only 87 times with their own receiver. Agreeing on the signal helped, but it did not guarantee that training found equally good destinations.
+\newpage
+\section{Where the team still gets stuck}
+All 21 failures for the original seed-7 team happened before the hatch opened. Every time the team got the hatch open, it finished the escape. So we looked at the routes. The original navigator planned each agent's next move separately. We added a joint planner that searches over pairs of positions, so one agent can wait or move aside while the other passes. We kept the learned signals and destinations fixed.
+
+On the original layouts, the joint planner raised the score from 179 to 200 escapes. We then tried 100 additional layouts, seeds 81000 through 81099, with both clues. The original navigator escaped in 184 of 200 episodes and the joint planner escaped in all 200. Reversing the signals still sent the team to the wrong switch in every episode with joint planning. Better routes helped the agents carry out their choice, even when it was the wrong choice.
+
+\paragraph{What if the agents learn their own moves?} In another experiment, either agent could get the clue or take either job. A shared policy learned individual moves by evolutionary search. On the familiar map, three training seeds each solved all eight combinations of clue, clue recipient and starting-side assignment. Each policy scored zero escapes in 100 unfamiliar trials. Its table used the agent's tile but left out wall and object locations. A tile that led toward the plate in the training room could lead somewhere else on a new map.
+
+We also tried recurrent proximal policy optimization (PPO), with the full map and separate memory for each agent. The messaging team unlocked 14 of 800 episodes and escaped once. The silent team unlocked 17 and escaped three times. With one training seed per condition and so few escapes, we cannot tell whether messaging helped the teams learn the physical jobs.
+
+\paragraph{Limits and takeaway.} Our strongest result comes from a small game with two clues, two symbols, fixed decision times and supplied navigation. The rooms were screened for solvability, and the teams played the same layouts. Counting each replay as an independent room would overstate the evidence. Within those limits, reversing the signal changed the receiver's decision, and replacing the partner showed that its meaning belonged to the team. A next test would give unfamiliar partners a few practice rounds together and measure how quickly they recover from using opposite codes.
+
+\paragraph{Code, data and demo.} Our \href{https://github.com/humzahassan1/Cooperative-Escape-Room}{project repository} includes setup instructions, saved policies, episode records, slides and two short recordings. The signal-comparison clip shows the paired replay on page 3. To reproduce Table 1, run \texttt{python options\_rl.py --out runs/reproduction}. For Table 2, run \texttt{python convention\_sweep.py --out sweep.csv}. The two-stage game also includes a separate fuse-handoff policy trained from demonstrations.
+
+\begin{thebibliography}{9}
+\bibitem{williams} R. J. Williams. Simple statistical gradient-following algorithms for connectionist reinforcement learning. Machine Learning, 8, 229--256, 1992.
+\bibitem{lowe} R. Lowe et al. On the Pitfalls of Measuring Emergent Communication. AAMAS, 2019.
+\end{thebibliography}
+\end{document}
